@@ -1,96 +1,115 @@
 `void mksfs(int fresh)`
 
-Formats the disk emulator virtual disk, and creates the simple file system 
+Formats the disk emulator virtual disk, and creates the simple file system \
 instance on it.
-Parameters:
-    fresh (bool): create file system from scratch (reset). 1 for new disk, 0 to load existing.
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fresh (bool): create file system from scratch (reset). 1 for new disk, 0 to load existing.
+___
 
 
-`int sfs_getnextfilename(char* fname)`
+`int sfs_getnextfilename(char* fname)` 
 
-Find next directory file. Used to loop through files in directory.
+Find next directory file. Used to loop through files in directory.\
 Return non-zero if new file was saved in fname. 
-Parameters:
-   fname  (char*): buffer to save file name in
-Return:
-   success (bool): Whether file name was saved (vs. reached end of directory)
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fname  (char*): buffer to save file name in\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (bool): Whether file name was saved (vs. reached end of directory)
+___
 
 
 `int sfs_getfilesize(const char* path)`
 
 Return the size of a file.
-Parameters:
-    path (char*): Path of file to find size of
-Return:
-    size   (int): Size of the file, in bytes
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;path (char*): Path of file to find size of\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size   (int): Size of the file, in bytes
+___
 
 
 `int sfs_fopen(char* name)`
 
-Open a file (load iNode to cache) and return index of file descriptor table entry.
-If a file does not exist, it will be created with size 0.
+Open a file (load iNode to cache) and return index of file descriptor table entry.\
+If a file does not exist, it will be created with size 0.\
 File by default opens with the write pointer at the end of the file (writes will append).
-Parameters:
-    name (char*): Name of file to open
-Return:
-    fileID (int): File descriptor table index of the opened file (negative on error)
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name (char*): Name of file to open\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID (int): File descriptor table index of the opened file (negative on error)
+___
 
 
 `int sfs_fclose(int fileID)`
 
 Close a file, removing it from the file descriptor table.
-Parameters:
-    fileID  (int): Index of file descriptor table entry to remove
-Return:
-    success (int): 0 if succesful, negative if error
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID  (int): Index of file descriptor table entry to remove\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (int): 0 if succesful, negative if error
+___
 
 
 `int sfs_fwrite(int fileID, const char* buf, int length)`
 
 Write to an opened file (at the current location of the read/write pointer).
-Parameters:
-    fileID   (int): File index in file descriptor table
-    buffer (char*): Buffer of data to be written
-    length   (int): Number of bytes to write (size of buffer)
-Return:
-    length   (int): Number of bytes written
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID   (int): File index in file descriptor table\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer (char*): Buffer of data to be written\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes to write (size of buffer)\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes written
+___
 
 
 `int sfs_fdelete(int fileID, int length)`
 
 Delete data from an opened file (data just before the current location of the read/write pointer).
-Parameters:
-    fileID   (int): File index in file descriptor table
-    length   (int): Number of bytes to delete
-Return:
-    length   (int): Number of bytes deleted
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID   (int): File index in file descriptor table\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes to delete\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes deleted
+___
 
 
 `int sfs_fread(int fileID, char* buf, int length)`
 
 Read an opened file (at the current location of the read/write pointer).
-Parameters:
-    fileID   (int): File index in file descriptor table
-    buffer (char*): Buffer to save read data within
-    length   (int): Number of bytes to read
-Return:
-    length   (int): Number of bytes read
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID   (int): File index in file descriptor table\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer (char*): Buffer to save read data within\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes to read\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length   (int): Number of bytes read
+___
 
 
 `int sfs_fseek(int fileID, int loc)`
 
 Move read/write pointer to the given location.
-Parameters:
-    fileID  (int): File index in file descriptor table
-    loc     (int): Location to move read/write pointer to (byte location)
-Return:
-   success (int): 0 if succesful, negative if error
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fileID  (int): File index in file descriptor table\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loc     (int): Location to move read/write pointer to (byte location)\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (int): 0 if succesful, negative if error
+___
 
 
 `int sfs_remove(char* file)`
 
 Delete a file from the current SFS directory.
-Parameters:
-    file (char*): Name of file to be deleted
-Return:
-    success (int): 0 if succesful, negative if error
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file (char*): Name of file to be deleted\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (int): 0 if succesful, negative if error
