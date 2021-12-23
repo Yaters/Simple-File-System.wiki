@@ -1,4 +1,5 @@
 `void mksfs(int fresh)`
+
 Formats the disk emulator virtual disk, and creates the simple file system 
 instance on it.
 Parameters:
@@ -6,6 +7,7 @@ Parameters:
 
 
 `int sfs_getnextfilename(char* fname)`
+
 Find next directory file. Used to loop through files in directory.
 Return non-zero if new file was saved in fname. 
 Parameters:
@@ -15,6 +17,7 @@ Return:
 
 
 `int sfs_getfilesize(const char* path)`
+
 Return the size of a file.
 Parameters:
     path (char*): Path of file to find size of
@@ -23,6 +26,7 @@ Return:
 
 
 `int sfs_fopen(char* name)`
+
 Open a file (load iNode to cache) and return index of file descriptor table entry.
 If a file does not exist, it will be created with size 0.
 File by default opens with the write pointer at the end of the file (writes will append).
@@ -33,6 +37,7 @@ Return:
 
 
 `int sfs_fclose(int fileID)`
+
 Close a file, removing it from the file descriptor table.
 Parameters:
     fileID  (int): Index of file descriptor table entry to remove
@@ -41,6 +46,7 @@ Return:
 
 
 `int sfs_fwrite(int fileID, const char* buf, int length)`
+
 Write to an opened file (at the current location of the read/write pointer).
 Parameters:
     fileID   (int): File index in file descriptor table
@@ -51,6 +57,7 @@ Return:
 
 
 `int sfs_fdelete(int fileID, int length)`
+
 Delete data from an opened file (data just before the current location of the read/write pointer).
 Parameters:
     fileID   (int): File index in file descriptor table
@@ -60,6 +67,7 @@ Return:
 
 
 `int sfs_fread(int fileID, char* buf, int length)`
+
 Read an opened file (at the current location of the read/write pointer).
 Parameters:
     fileID   (int): File index in file descriptor table
@@ -70,6 +78,7 @@ Return:
 
 
 `int sfs_fseek(int fileID, int loc)`
+
 Move read/write pointer to the given location.
 Parameters:
     fileID  (int): File index in file descriptor table
@@ -79,6 +88,7 @@ Return:
 
 
 `int sfs_remove(char* file)`
+
 Delete a file from the current SFS directory.
 Parameters:
     file (char*): Name of file to be deleted
