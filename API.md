@@ -127,7 +127,7 @@ ___
 
 `int sfs_remove(char* file)`
 
-Delete a file from the current SFS directory.
+Delete a file or directory from the current SFS directory.
 
 Parameters:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file (char*): Name of file to be deleted\
