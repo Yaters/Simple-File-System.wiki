@@ -19,7 +19,6 @@ Return:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (bool): Whether file name was saved (vs. reached end of directory)
 ___
 
-
 `int sfs_getfilesize(const char* path)`
 
 Return the size of a file.
@@ -30,6 +29,27 @@ Return:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size   (int): Size of the file, in bytes
 ___
 
+`int sfs_mkdir(char* name)`
+
+Create a subdirectory in the currently loaded directory with the given name. Error if name is already taken.
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name (char*): Name of new subdirectory to create\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (int): 0 if succesful, negative if error
+___
+
+`int sfs_loaddir(char* name)`
+
+Load subdirectory of given name into cache, future file calls will affect this directory.\
+Only takes one subdirectory at a time, and does not accept absolute paths, only relative.
+
+Parameters:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name (char*): Name of new subdirectory to load, or ".." to load parent\
+Return:\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;success (int): 0 if succesful, negative if error
+
+___
 
 `int sfs_fopen(char* name)`
 
